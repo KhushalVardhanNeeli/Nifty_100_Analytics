@@ -21,3 +21,5 @@ Leave the API running. In another terminal in the same environment, run `make da
 ## Follow a company through the pipeline
 
 The [loader](src/etl/loader.py) reads the statements, the [validator](src/etl/validator.py) checks the records, and the [analytics modules](src/analytics) calculate ratios, screen companies, and compare peers. The [API routes](src/api/routers) expose those results to the dashboard.
+
+The [financial ratios workbook](data/supporting/financial_ratios.xlsx) gives a spreadsheet view of the measures. The project uses Python, pandas, SQLite, FastAPI and Streamlit.
