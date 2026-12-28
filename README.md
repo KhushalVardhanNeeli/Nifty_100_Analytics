@@ -12,7 +12,7 @@ Use Python 3.10 or later. From the repository root, install dependencies and bui
 
 ```sh
 python -m pip install -r requirements.txt
-make load
+make load ratios cagr peer
 make api
 ```
 
