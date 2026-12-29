@@ -1,4 +1,4 @@
-# Nifty 100 Financials
+# Nifty 100 Analytics
 
 How does a company’s operating margin compare with the rest of its sector? Start with the [ratios workbook](data/supporting/financial_ratios.xlsx) or open the dashboard to explore individual companies.
 
