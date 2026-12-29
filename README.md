@@ -1,23 +1,19 @@
-# Nifty 100 company financials
+# Nifty 100 Analytics
 
-Choose a company, inspect its financial statements, and compare its ratios with those of its peers. The project loads financial workbooks into SQLite and exposes the results through a dashboard and a Python API.
+How does a company’s operating margin compare with the rest of its sector? Start with the [ratios workbook](data/supporting/financial_ratios.xlsx) or open the dashboard to explore individual companies.
 
-## Start with the data
+The [loader](src/etl/loader.py) reads financial statements from [Excel](data/raw) into SQLite. Python and pandas calculate the [ratios](src/analytics/ratios.py) and peer comparisons. FastAPI serves the data, and Streamlit provides the dashboard.
 
-The [raw files](data/raw) contain company information, balance sheets, profit and loss statements, and cash flows. The [analyst guide](docs/analyst_guide.pdf) introduces the analysis. [ratios.py](src/analytics/ratios.py) shows how the financial measures are calculated.
+## Run locally
 
-## Open the dashboard
-
-Use Python 3.10 or later. From the repository root, install dependencies and build the database. The commands below use the project's [Makefile](Makefile) and require Make.
+Use Python 3.10 or later and Make. From the repository root, run
 
 ```sh
 python -m pip install -r requirements.txt
-make load
+make load ratios cagr peer
 make api
 ```
 
-Leave the API running. In another terminal in the same environment, run `make dashboard` and open the Streamlit URL. The [environment template](.env.template) documents local configuration.
+Leave the API running. In another terminal with the same environment, run `make dashboard` and open the Streamlit URL. Run `python -m pytest tests` after preparing the database.
 
-## Follow a company through the pipeline
-
-The [loader](src/etl/loader.py) reads the statements, the [validator](src/etl/validator.py) checks the records, and the [analytics modules](src/analytics) calculate ratios, screen companies, and compare peers. The [API routes](src/api/routers) expose those results to the dashboard.
+The [analyst guide](docs/analyst_guide.pdf) covers the analysis. The [environment template](.env.template) lists the local settings.
